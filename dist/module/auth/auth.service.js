@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 class AuthServices {
-    login(data) {
+    // login as test
+    async login(data) {
         return data;
     }
 }

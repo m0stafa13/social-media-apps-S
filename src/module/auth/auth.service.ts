@@ -1,13 +1,11 @@
-import { ApplicationException, BadRequestException, ConflictException, NotFoundException, TooManyRequestsException, UnauthorizedException } from "../../common/Exception/error.exception"
+import { LoginDto } from "./dto/auth.dto"
+
 
 class AuthServices {
-
-
-    login(data: any) {
+    // login as test
+    async login(data: LoginDto): Promise<any> {
         return data
     }
-
-
 }
 
 // singleTone

@@ -1,5 +1,6 @@
+import { LoginDto } from "./dto/auth.dto";
 declare class AuthServices {
-    login(data: any): any;
+    login(data: LoginDto): Promise<any>;
 }
 declare const authServices: AuthServices;
 export default authServices;
