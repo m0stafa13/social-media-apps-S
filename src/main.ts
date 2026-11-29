@@ -1,7 +1,12 @@
 import express from "express"
 import authRouter from "./module/auth/auth.controller"
 import { globalHandlingError } from "./common/utils/handlingError"
+import cors from "cors"
+
 const app = express()
+app.use(cors({
+    origin: "*"
+}))
 app.use(express.json())
 
 app.use("/auth", authRouter)
