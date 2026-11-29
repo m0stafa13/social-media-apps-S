@@ -5,12 +5,16 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const auth_controller_1 = __importDefault(require("./module/auth/auth.controller"));
+const handlingError_1 = require("./common/utils/handlingError");
 const app = (0, express_1.default)();
 app.use(express_1.default.json());
 app.use("/auth", auth_controller_1.default);
+// check server is run 
 app.get("/", (req, res, next) => {
     res.json("server is running");
 });
+// global error 
+app.use(handlingError_1.globalHandlingError);
 app.listen(3000, () => {
     console.log("server is running on port 3000");
 });
