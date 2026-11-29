@@ -1,0 +1,1 @@
+{"version":3,"file":"success.interface.d.ts","sourceRoot":"","sources":["../../../src/common/interface/success.interface.ts"],"names":[],"mappings":"AACA,OAAO,OAAO,MAAM,SAAS,CAAC;AAC9B,MAAM,WAAW,QAAQ;IACrB,IAAI,CAAC,EAAE,GAAG,CAAA;IACV,GAAG,EAAE,OAAO,CAAC,QAAQ,CAAA;IACrB,OAAO,CAAC,EAAE,MAAM,CAAA;IAChB,MAAM,CAAC,EAAE,MAAM,CAAA;CAElB"}

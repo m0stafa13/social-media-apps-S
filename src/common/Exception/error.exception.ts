@@ -1,4 +1,3 @@
-
 // global error
 export class ApplicationException extends Error {
     constructor(message: string, public status: number, cause: unknown) {
@@ -36,24 +35,3 @@ export class TooManyRequestsException extends ApplicationException {
         super(message, 429, { cause })
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
