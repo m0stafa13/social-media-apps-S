@@ -7,7 +7,16 @@ const express_1 = __importDefault(require("express"));
 const auth_controller_1 = __importDefault(require("./module/auth/auth.controller"));
 const handlingError_1 = require("./common/utils/handlingError");
 const cors_1 = __importDefault(require("cors"));
+const express_rate_limit_1 = require("express-rate-limit");
 const app = (0, express_1.default)();
+// how many req in time 
+const Limit = (0, express_rate_limit_1.rateLimit)({
+    windowMs: 10 * 60 * 1000, // every 10 min
+    limit: 200, // number of req in this time
+    message: "to many req"
+});
+// cors to select the uri's to access you 
+// your front end ip address
 app.use((0, cors_1.default)({
     origin: "*"
 }));

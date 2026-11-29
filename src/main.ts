@@ -2,8 +2,17 @@ import express from "express"
 import authRouter from "./module/auth/auth.controller"
 import { globalHandlingError } from "./common/utils/handlingError"
 import cors from "cors"
-
+import { rateLimit } from "express-rate-limit"
 const app = express()
+// how many req in time 
+const Limit = rateLimit({
+    windowMs: 10 * 60 * 1000,// every 10 min
+    limit: 200, // number of req in this time
+    message: "to many req"
+})
+
+// cors to select the uri's to access you 
+// your front end ip address
 app.use(cors({
     origin: "*"
 }))
