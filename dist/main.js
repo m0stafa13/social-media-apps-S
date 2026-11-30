@@ -8,6 +8,7 @@ const auth_controller_1 = __importDefault(require("./module/auth/auth.controller
 const handlingError_1 = require("./common/utils/handlingError");
 const cors_1 = __importDefault(require("cors"));
 const express_rate_limit_1 = require("express-rate-limit");
+const config_service_1 = require("./config/config.service");
 const app = (0, express_1.default)();
 // how many req in time 
 const Limit = (0, express_rate_limit_1.rateLimit)({
@@ -28,7 +29,7 @@ app.get("/", (req, res, next) => {
 });
 // global error 
 app.use(handlingError_1.globalHandlingError);
-app.listen(3000, () => {
-    console.log("server is running on port 3000");
+app.listen(config_service_1.env.port, () => {
+    console.log(`server is running on port ${config_service_1.env.port} `);
 });
 //# sourceMappingURL=main.js.map

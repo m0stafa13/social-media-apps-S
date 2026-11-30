@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "run:dev": "concurrently \"tsc --watch\" \"node --watch dist/main.js\""
+   "run:dev": "cross-env NODE_ENV=dev  concurrently \"tsc --watch\" \"node --watch dist/main.js\"" , 
+    "run:prod": "cross-env NODE_ENV=prod  concurrently \"tsc --watch\" \"node --watch dist/main.js\""
+
   },
   "keywords": [],
   "author": "",
