@@ -1,6 +1,8 @@
-import { LoginDto } from "./dto/auth.dto";
+import { IUser } from "../../common/interface/user.interface";
 declare class AuthServices {
-    login(data: LoginDto): Promise<any>;
+    private authRepo;
+    constructor();
+    login(body: IUser): Promise<any>;
 }
 declare const authServices: AuthServices;
 export default authServices;

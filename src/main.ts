@@ -15,7 +15,7 @@ const Limit = rateLimit({
 
 // cors to select the uri's to access you 
 // your front end ip address
-app.use(cors({
+app.use(cors({ 
     origin: "*"
 }))
 app.use(express.json())
