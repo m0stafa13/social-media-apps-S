@@ -9,6 +9,7 @@ const handlingError_1 = require("./common/utils/handlingError");
 const cors_1 = __importDefault(require("cors"));
 const express_rate_limit_1 = require("express-rate-limit");
 const config_service_1 = require("./config/config.service");
+const connection_1 = require("./database/connection");
 const app = (0, express_1.default)();
 // how many req in time 
 const Limit = (0, express_rate_limit_1.rateLimit)({
@@ -22,9 +23,9 @@ app.use((0, cors_1.default)({
     origin: "*"
 }));
 app.use(express_1.default.json());
+(0, connection_1.DataBaseConnection)();
 app.use("/auth", auth_controller_1.default);
-// check server is run 
-app.get("/", (req, res, next) => {
+app.get("/", (req, res) => {
     res.json("server is running");
 });
 // global error 

@@ -4,6 +4,7 @@ import { globalHandlingError } from "./common/utils/handlingError"
 import cors from "cors"
 import { rateLimit } from "express-rate-limit"
 import { env } from "./config/config.service"
+import { DataBaseConnection } from "./database/connection"
 const app = express()
 // how many req in time 
 const Limit = rateLimit({
@@ -18,12 +19,10 @@ app.use(cors({
     origin: "*"
 }))
 app.use(express.json())
-
+DataBaseConnection()
 app.use("/auth", authRouter)
 
-
-// check server is run 
-app.get("/", (req: express.Request, res: express.Response, next: express.NextFunction) => {
+app.get("/", (req: express.Request, res: express.Response) => {
     res.json("server is running")
 })
 // global error 

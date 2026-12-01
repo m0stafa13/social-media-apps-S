@@ -2,7 +2,7 @@ import dotenv from "dotenv"
 import path from "path"
 dotenv.config({ path: path.resolve(`./.env.${process.env.NODE_ENV}`) })
 let port = process.env.PORT as string
-let uri = process.env.DB_URI as string
+let uri = process.env.URI as string
 let saltRound = process.env.SALT_ROUND as string
 let mode = process.env.MODE as string
 let userSignature = process.env.USER_SIGNATURE as string

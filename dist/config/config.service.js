@@ -8,7 +8,7 @@ const dotenv_1 = __importDefault(require("dotenv"));
 const path_1 = __importDefault(require("path"));
 dotenv_1.default.config({ path: path_1.default.resolve(`./.env.${process.env.NODE_ENV}`) });
 let port = process.env.PORT;
-let uri = process.env.DB_URI;
+let uri = process.env.URI;
 let saltRound = process.env.SALT_ROUND;
 let mode = process.env.MODE;
 let userSignature = process.env.USER_SIGNATURE;
