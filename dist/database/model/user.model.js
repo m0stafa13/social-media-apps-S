@@ -12,24 +12,23 @@ const userSchema = new mongoose_1.default.Schema({
     },
     email: {
         type: String,
-        required: true,
         unique: true,
-        lowercase: true,
-        trim: true
+        required: true
+    },
+    age: {
+        type: Number,
     },
     password: {
         type: String,
         required: true
-    },
-    age: {
-        type: Number
-    },
-    phone: {
-        type: String
-    },
-    isVerified: {
+    }, isVerified: {
         type: Boolean,
         default: false
+    },
+    phone: {
+        type: String,
+        required: true,
+        unique: true
     }
 }, {
     timestamps: true
