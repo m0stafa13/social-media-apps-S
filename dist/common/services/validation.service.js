@@ -7,20 +7,20 @@ exports.validation = void 0;
 const error_exception_1 = require("../Exception/error.exception");
 const validation = (schema) => {
     return ((req, res, next) => {
-        const validationError = [];
+        const validationErrors = [];
         for (const key of Object.keys(schema)) {
             if (!schema[key]) {
                 continue;
             }
-            const value = schema[key].safeParse(req[key]);
-            if (!value.success) {
-                validationError.push({ key, issue: value.error.issues });
+            const check = schema[key].safeParse(req[key]);
+            if (!check.success) {
+                validationErrors.push({ key, issue: check.error.issues });
             }
+            if (validationErrors.length > 0) {
+                throw new error_exception_1.BadRequestException("ValidationError", validationErrors);
+            }
+            next();
         }
-        if (validationError.length > 0) {
-            throw new error_exception_1.BadRequestException("Validation error", validationError);
-        }
-        next();
     });
 };
 exports.validation = validation;
