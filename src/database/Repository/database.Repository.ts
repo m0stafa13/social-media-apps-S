@@ -1,18 +1,48 @@
-import { Model } from "mongoose";
+
+// import { Model } from "mongoose"
+
+import { Model, PopulateOption, PopulateOptions, QueryFilter, QueryOptions } from "mongoose";
 
 
-export class DBRepository<TRaw> {
-
-    private readonly model: Model<TRaw>
-
-    constructor(model: Model<TRaw>) {
+export class DataBaseRepo<Type> {
+    private model: Model<Type>
+    constructor(model: Model<Type>) {
         this.model = model
     }
 
-    // crate new 
-    create(data: TRaw) {
+    // crate 
+    create(data: Type) {
         return this.model.create(data)
     }
 
+    // find one with some options
+    findOne({ filter, populate, select }: { filter: QueryFilter<Type>, select?: string | null, populate: PopulateOptions | PopulateOptions[] | undefined }) {
+        let query = this.model.findOne(filter)
+        if (select) {
+            query = query.select(select)
+        }
+        if (populate) {
+            query.populate(populate)
+        }
+        return query
+    }
+    // find with some options 
+    find({ filter, populate, select }: { filter?: QueryFilter<Type>, populate?: PopulateOptions | PopulateOptions[] | undefined, select?: string | null }) {
+        let query = this.model.find()
+        if (filter) {
+            query = query.find(filter)
+        }
+        if (select) {
+            query = query.select(select)
+        }
+        if (populate) {
+            query = query.populate(populate)
+        }
+        return query
+    }
 
-}  
+    //update ==> filter data , options {new:true}
+    //findById 
+    //delete
+
+}

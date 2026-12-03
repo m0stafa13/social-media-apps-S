@@ -1,23 +1,26 @@
+import { Model } from "mongoose"
 import { IUser } from "../../common/interface/user.interface"
 import { userModel } from "../../database/model/user.model"
-import { DBRepository } from "../../database/Repository/database.Repository"
-import { LoginDto } from "./dto/auth.dto"
+import { DataBaseRepo } from "../../database/Repository/database.Repository"
+
 
 
 class AuthServices {
-    private authRepo: DBRepository<IUser>
-
+    private userRepo: DataBaseRepo<IUser>
     constructor() {
-        this.authRepo = new DBRepository<IUser>(userModel)
+        this.userRepo = new DataBaseRepo<IUser>(userModel)
     }
-
-
-    // login as test
-    async login(body: IUser): Promise<any> {
-        // let data = await this.authRepo.create(body)
-        let data = userModel.create(body)
+    // login fun test
+    async login(body: IUser) {
+        let data = await this.userRepo.create(body)
         return data
     }
+
+
+
+
+
+
 }
 
 // singleTone

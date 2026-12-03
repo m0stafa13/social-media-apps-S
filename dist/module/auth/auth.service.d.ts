@@ -1,8 +1,14 @@
 import { IUser } from "../../common/interface/user.interface";
 declare class AuthServices {
-    private authRepo;
+    private userRepo;
     constructor();
-    login(body: IUser): Promise<any>;
+    login(body: IUser): Promise<import("mongoose").Document<unknown, {}, IUser, {}, import("mongoose").DefaultSchemaOptions> & IUser & {
+        _id: import("mongoose").Types.ObjectId;
+    } & {
+        __v: number;
+    } & {
+        id: string;
+    }>;
 }
 declare const authServices: AuthServices;
 export default authServices;

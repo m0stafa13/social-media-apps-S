@@ -3,6 +3,6 @@ export interface IUser {
     email: string,
     password: string,
     isVerified?: boolean,
-    phone?: string,
+    phone: string,
     age?: number
 }

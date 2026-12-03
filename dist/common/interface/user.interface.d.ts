@@ -3,7 +3,7 @@ export interface IUser {
     email: string;
     password: string;
     isVerified?: boolean;
-    phone?: string;
+    phone: string;
     age?: number;
 }
 //# sourceMappingURL=user.interface.d.ts.map

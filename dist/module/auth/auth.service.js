@@ -3,14 +3,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const user_model_1 = require("../../database/model/user.model");
 const database_Repository_1 = require("../../database/Repository/database.Repository");
 class AuthServices {
-    authRepo;
+    userRepo;
     constructor() {
-        this.authRepo = new database_Repository_1.DBRepository(user_model_1.userModel);
+        this.userRepo = new database_Repository_1.DataBaseRepo(user_model_1.userModel);
     }
-    // login as test
+    // login fun test
     async login(body) {
-        // let data = await this.authRepo.create(body)
-        let data = user_model_1.userModel.create(body);
+        let data = await this.userRepo.create(body);
         return data;
     }
 }
