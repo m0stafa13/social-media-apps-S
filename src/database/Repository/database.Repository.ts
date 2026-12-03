@@ -1,7 +1,7 @@
 
 // import { Model } from "mongoose"
 
-import { Model, PopulateOption, PopulateOptions, QueryFilter, QueryOptions } from "mongoose";
+import { Model, PopulateOption, PopulateOptions, QueryFilter, QueryOptions, Types, UpdateQuery } from "mongoose";
 
 
 export class DataBaseRepo<Type> {
@@ -14,15 +14,15 @@ export class DataBaseRepo<Type> {
     create(data: Type) {
         return this.model.create(data)
     }
-
+    //!finds
     // find one with some options
-    findOne({ filter, populate, select }: { filter: QueryFilter<Type>, select?: string | null, populate: PopulateOptions | PopulateOptions[] | undefined }) {
+    findOne({ filter, populate, select }: { filter: QueryFilter<Type>, select?: string | null, populate?: PopulateOptions | PopulateOptions[] | undefined }) {
         let query = this.model.findOne(filter)
         if (select) {
             query = query.select(select)
         }
         if (populate) {
-            query.populate(populate)
+            query = query.populate(populate)
         }
         return query
     }
@@ -40,11 +40,18 @@ export class DataBaseRepo<Type> {
         }
         return query
     }
-
-    //update ==> filter data , options {new:true}
-    //findById 
-
-    // deleteOne
+    // findById 
+    findById({ id, select, populate }: { id: Types.ObjectId | string, select?: string, populate?: PopulateOptions | PopulateOptions[] | undefined }) {
+        let query = this.model.findById(id)
+        if (select) {
+            query = query.select(select)
+        }
+        if (populate) {
+            query = query.populate(populate)
+        }
+        return query
+    }
+    //! deleteOne
     delete({ filter }: { filter: QueryFilter<Type> }) {
         return this.model.deleteOne(filter)
     }
@@ -53,8 +60,30 @@ export class DataBaseRepo<Type> {
         return this.model.deleteMany(filter)
     }
     // findOneAndDelete
-    findAndDelete(filter: QueryFilter<Type>) {
+    findAndDelete({ filter }: { filter: QueryFilter<Type> }) {
         return this.model.findOneAndDelete(filter)
     }
-}
+    //findByIdAndDelete
+    findByIdAndDelete({ id }: { id: Types.ObjectId | string }) {
+        return this.model.findByIdAndDelete(id)
+    }
+    //!update
+    // updateOne 
+    updateOne({ filter, data }: { filter: QueryFilter<Type>, data: UpdateQuery<Type> }) {
+        return this.model.updateOne(filter, data)
+    }
+    // updateMany 
+    updateMany({ filter, data }: { filter: QueryFilter<Type>, data: UpdateQuery<Type> }) {
+        return this.model.updateMany(filter, data)
+    }
+    //findOneAndUpdate
+    findAndUpdate({ filter, data, option = { new: true } }: { filter: QueryFilter<Type>, data: UpdateQuery<Type>, option?: QueryOptions<Type> }) {
+        return this.model.findOneAndUpdate(filter, data, option)
+    }
+    // findByIdAndUpdate
 
+    findByIdAndUpdate({ id, data, option = { new: true } }: { id: Types.ObjectId | string, data: UpdateQuery<Type>, option?: QueryOptions<Type> }) {
+        return this.model.findByIdAndUpdate(id, data, option)
+    }
+
+}

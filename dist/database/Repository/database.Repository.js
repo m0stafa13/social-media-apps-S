@@ -11,6 +11,7 @@ class DataBaseRepo {
     create(data) {
         return this.model.create(data);
     }
+    //!finds
     // find one with some options
     findOne({ filter, populate, select }) {
         let query = this.model.findOne(filter);
@@ -18,7 +19,7 @@ class DataBaseRepo {
             query = query.select(select);
         }
         if (populate) {
-            query.populate(populate);
+            query = query.populate(populate);
         }
         return query;
     }
@@ -36,9 +37,18 @@ class DataBaseRepo {
         }
         return query;
     }
-    //update ==> filter data , options {new:true}
-    //findById 
-    // deleteOne
+    // findById 
+    findById({ id, select, populate }) {
+        let query = this.model.findById(id);
+        if (select) {
+            query = query.select(select);
+        }
+        if (populate) {
+            query = query.populate(populate);
+        }
+        return query;
+    }
+    //! deleteOne
     delete({ filter }) {
         return this.model.deleteOne(filter);
     }
@@ -47,8 +57,29 @@ class DataBaseRepo {
         return this.model.deleteMany(filter);
     }
     // findOneAndDelete
-    findAndDelete(filter) {
+    findAndDelete({ filter }) {
         return this.model.findOneAndDelete(filter);
+    }
+    //findByIdAndDelete
+    findByIdAndDelete({ id }) {
+        return this.model.findByIdAndDelete(id);
+    }
+    //!update
+    // updateOne 
+    updateOne({ filter, data }) {
+        return this.model.updateOne(filter, data);
+    }
+    // updateMany 
+    updateMany({ filter, data }) {
+        return this.model.updateMany(filter, data);
+    }
+    //findOneAndUpdate
+    findAndUpdate({ filter, data, option = { new: true } }) {
+        return this.model.findOneAndUpdate(filter, data, option);
+    }
+    // findByIdAndUpdate
+    findByIdAndUpdate({ id, data, option = { new: true } }) {
+        return this.model.findByIdAndUpdate(id, data, option);
     }
 }
 exports.DataBaseRepo = DataBaseRepo;
