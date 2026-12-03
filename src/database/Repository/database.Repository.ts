@@ -1,9 +1,4 @@
-
-// import { Model } from "mongoose"
-
-import { Model, PopulateOption, PopulateOptions, QueryFilter, QueryOptions, Types, UpdateQuery } from "mongoose";
-
-
+import { Model, PopulateOptions, QueryFilter, QueryOptions, Types, UpdateQuery } from "mongoose";
 export class DataBaseRepo<Type> {
     private model: Model<Type>
     constructor(model: Model<Type>) {
