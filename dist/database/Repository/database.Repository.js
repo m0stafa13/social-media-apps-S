@@ -36,6 +36,20 @@ class DataBaseRepo {
         }
         return query;
     }
+    //update ==> filter data , options {new:true}
+    //findById 
+    // deleteOne
+    delete({ filter }) {
+        return this.model.deleteOne(filter);
+    }
+    //deleteMany
+    deleteMany({ filter }) {
+        return this.model.deleteMany(filter);
+    }
+    // findOneAndDelete
+    findAndDelete(filter) {
+        return this.model.findOneAndDelete(filter);
+    }
 }
 exports.DataBaseRepo = DataBaseRepo;
 //# sourceMappingURL=database.Repository.js.map

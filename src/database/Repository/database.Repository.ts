@@ -43,6 +43,18 @@ export class DataBaseRepo<Type> {
 
     //update ==> filter data , options {new:true}
     //findById 
-    //delete
 
+    // deleteOne
+    delete({ filter }: { filter: QueryFilter<Type> }) {
+        return this.model.deleteOne(filter)
+    }
+    //deleteMany
+    deleteMany({ filter }: { filter: QueryFilter<Type> }) {
+        return this.model.deleteMany(filter)
+    }
+    // findOneAndDelete
+    findAndDelete(filter: QueryFilter<Type>) {
+        return this.model.findOneAndDelete(filter)
+    }
 }
+

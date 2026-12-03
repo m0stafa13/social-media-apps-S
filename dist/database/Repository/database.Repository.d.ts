@@ -39,5 +39,44 @@ export declare class DataBaseRepo<Type> {
     } ? T : T & {
         __v: number;
     } : never : never>;
+    delete({ filter }: {
+        filter: QueryFilter<Type>;
+    }): import("mongoose").Query<import("mongodb").DeleteResult, import("mongoose").IfAny<Type, any, import("mongoose").Document<unknown, {}, Type, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<Type> & {
+        __v: number;
+    } & import("mongoose").AddDefaultId<Type, {}, import("mongoose").DefaultSchemaOptions>>, {}, import("mongoose").Require_id<Type> extends infer T ? T extends import("mongoose").Require_id<Type> ? T extends {
+        __v?: infer U;
+    } ? T : T & {
+        __v: number;
+    } : never : never, "deleteOne", {}, import("mongoose").Require_id<Type> extends infer T ? T extends import("mongoose").Require_id<Type> ? T extends {
+        __v?: infer U;
+    } ? T : T & {
+        __v: number;
+    } : never : never>;
+    deleteMany({ filter }: {
+        filter: QueryFilter<Type>;
+    }): import("mongoose").Query<import("mongodb").DeleteResult, import("mongoose").IfAny<Type, any, import("mongoose").Document<unknown, {}, Type, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<Type> & {
+        __v: number;
+    } & import("mongoose").AddDefaultId<Type, {}, import("mongoose").DefaultSchemaOptions>>, {}, import("mongoose").Require_id<Type> extends infer T ? T extends import("mongoose").Require_id<Type> ? T extends {
+        __v?: infer U;
+    } ? T : T & {
+        __v: number;
+    } : never : never, "deleteMany", {}, import("mongoose").Require_id<Type> extends infer T ? T extends import("mongoose").Require_id<Type> ? T extends {
+        __v?: infer U;
+    } ? T : T & {
+        __v: number;
+    } : never : never>;
+    findAndDelete(filter: QueryFilter<Type>): import("mongoose").Query<import("mongoose").IfAny<Type, any, import("mongoose").Document<unknown, {}, Type, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<Type> & {
+        __v: number;
+    } & import("mongoose").AddDefaultId<Type, {}, import("mongoose").DefaultSchemaOptions>> | null, import("mongoose").IfAny<Type, any, import("mongoose").Document<unknown, {}, Type, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<Type> & {
+        __v: number;
+    } & import("mongoose").AddDefaultId<Type, {}, import("mongoose").DefaultSchemaOptions>>, {}, import("mongoose").Require_id<Type> extends infer T ? T extends import("mongoose").Require_id<Type> ? T extends {
+        __v?: infer U;
+    } ? T : T & {
+        __v: number;
+    } : never : never, "findOneAndDelete", {}, import("mongoose").Require_id<Type> extends infer T ? T extends import("mongoose").Require_id<Type> ? T extends {
+        __v?: infer U;
+    } ? T : T & {
+        __v: number;
+    } : never : never>;
 }
 //# sourceMappingURL=database.Repository.d.ts.map
