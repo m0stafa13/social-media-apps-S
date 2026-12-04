@@ -10,7 +10,7 @@ const cors_1 = __importDefault(require("cors"));
 const express_rate_limit_1 = require("express-rate-limit");
 const config_service_1 = require("./config/config.service");
 const connection_1 = require("./database/connection");
-const redis_services_1 = require("./common/services/redis.services");
+const redis_service_1 = require("./common/services/redis.service");
 const app = (0, express_1.default)();
 // how many req in time 
 const Limit = (0, express_rate_limit_1.rateLimit)({
@@ -19,14 +19,14 @@ const Limit = (0, express_rate_limit_1.rateLimit)({
     message: "to many req"
 });
 // cors to select the uri's to access you 
-// your front end ip address
+// your front end ip address 
 app.use((0, cors_1.default)({
     origin: "*"
 }));
 app.use(express_1.default.json());
 // dataBase connection
 (0, connection_1.DataBaseConnection)();
-redis_services_1.redisService.connect();
+redis_service_1.redisService.connect();
 app.use("/auth", auth_controller_1.default);
 app.get("/", (req, res) => {
     res.json("server is running");
