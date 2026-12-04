@@ -1,9 +1,6 @@
 import { createClient, RedisClientType } from "redis";
 import { env } from "../../config/config.service";
 
-
-
-
 export class RedisService {
     private client: RedisClientType
     constructor() {
@@ -17,7 +14,7 @@ export class RedisService {
             console.log(err, "from redis connection");
         })
     }
-    //!
+    //!connection 
     connect() {
         this.client.connect()
         console.log("redis connected successfully");
@@ -52,21 +49,31 @@ export class RedisService {
         this.client.decr(key)
     }
 }
-
 export const redisService = new RedisService()
 
+//! Retest
+// export const redisService = new RedisService()
+// import { RedisClientType } from "@redis/client";
+// import { createClient } from "redis";
+// import { env } from "../../config/config.service";
 
+// export class RedisService {
+//     private client: RedisClientType
+//     constructor() {
+//         this.client = createClient({
+//             url: env.redisUri
+//         })
+//     }
+//     errorRedisHandle() {
+//         this.client.on("error", (error) => {
+//             console.log(error, "from redis connection");
+//         })
+//     }
+//     connect() {
+//         this.client.connect()
+//         console.log("Redis connected successfully");
+//     }
 
+// }
 
-
-
-
-
-
-
-
-
-
-
-
-
+// export const redisService = new RedisService()

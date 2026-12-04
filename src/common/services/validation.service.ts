@@ -84,28 +84,54 @@
 //         next()
 //     })
 // }
+// import express from 'express';
+// import { ZodError, ZodType } from 'zod';
+// import { BadRequestException } from '../Exception/error.exception';
+
+
+// type ValidationKey = keyof express.Request
+// type ValidationSchema = Partial<Record<ValidationKey, ZodType>>
+
+
+// export const validation = (schema: ValidationSchema) => {
+//     return ((req: express.Request, res: express.Response, next: express.NextFunction) => {
+//         const validationErrors: { key: ValidationKey, issue: ZodError["issues"] }[] = []
+//         for (const key of Object.keys(schema) as ValidationKey[]) {
+//             if (!schema[key]) {
+//                 continue
+//             }
+//             const check = schema[key].safeParse(req[key])
+//             if (!check.success) {
+//                 validationErrors.push({ key, issue: check.error.issues })
+//             }
+//             if (validationErrors.length > 0) {
+//                 throw new BadRequestException("ValidationError", validationErrors)
+//             }
+//             next()
+//         }
+//     })
+// }
 import express from 'express';
 import { ZodError, ZodType } from 'zod';
 import { BadRequestException } from '../Exception/error.exception';
 
 
+
 type ValidationKey = keyof express.Request
 type ValidationSchema = Partial<Record<ValidationKey, ZodType>>
-
-
 export const validation = (schema: ValidationSchema) => {
     return ((req: express.Request, res: express.Response, next: express.NextFunction) => {
-        const validationErrors: { key: ValidationKey, issue: ZodError["issues"] }[] = []
+        let validationErrors: { key: ValidationKey, issue: ZodError["issues"] }[] = []
         for (const key of Object.keys(schema) as ValidationKey[]) {
             if (!schema[key]) {
                 continue
             }
-            const check = schema[key].safeParse(req[key])
-            if (!check.success) {
-                validationErrors.push({ key, issue: check.error.issues })
+            const checking = schema[key].safeParse(schema[key])
+            if (!checking.success) {
+                validationErrors.push({ key, issue: checking.error.issues })
             }
             if (validationErrors.length > 0) {
-                throw new BadRequestException("ValidationError", validationErrors)
+                throw new BadRequestException("Validation error", validationErrors)
             }
             next()
         }
