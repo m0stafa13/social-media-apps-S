@@ -12,7 +12,7 @@ const validation = (schema) => {
             if (!schema[key]) {
                 continue;
             }
-            const checking = schema[key].safeParse(schema[key]);
+            const checking = schema[key].safeParse(req[key]);
             if (!checking.success) {
                 validationErrors.push({ key, issue: checking.error.issues });
             }

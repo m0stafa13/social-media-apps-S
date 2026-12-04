@@ -5,7 +5,7 @@ export declare const env: {
     mode: string;
     adminSignature: string;
     userSignature: string;
-    adminRefreshSignature: string | undefined;
+    adminRefreshSignature: string;
     userRefreshSignature: string;
     mainEmail: string;
     pass: string;

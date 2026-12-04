@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.userModel = void 0;
 const mongoose_1 = __importDefault(require("mongoose"));
+const user_enums_1 = require("../../common/enums/user.enums");
 const userSchema = new mongoose_1.default.Schema({
     name: {
         type: String,
@@ -29,6 +30,11 @@ const userSchema = new mongoose_1.default.Schema({
         type: String,
         required: true,
         unique: true
+    },
+    role: {
+        type: Number,
+        enum: user_enums_1.RoleEnums,
+        default: user_enums_1.RoleEnums.User
     }
 }, {
     timestamps: true

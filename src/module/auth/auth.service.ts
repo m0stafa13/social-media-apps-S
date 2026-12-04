@@ -2,6 +2,7 @@ import { Model } from "mongoose"
 import { IUser } from "../../common/interface/user.interface"
 import { userModel } from "../../database/model/user.model"
 import { DataBaseRepo } from "../../database/Repository/database.Repository"
+import { generateAccessTokenFromRefreshToken, generateToken } from "../../common/services/token.service"
 
 
 
@@ -12,12 +13,19 @@ class AuthServices {
     }
     // login fun test
     async login(body: IUser) {
-        let data = await this.userRepo.create(body)
-        return data
+        await this.userRepo.create(body)
+        let token = generateToken(body)
+        return token
     }
 
 
+    generateAccessToken(token: { refreshToken: string }) {
+        let { refreshToken } = token
+        let newAccessToken = generateAccessTokenFromRefreshToken(refreshToken)
 
+
+        return newAccessToken
+    }
 
 
 

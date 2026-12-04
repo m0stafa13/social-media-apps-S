@@ -13,5 +13,10 @@ router.post("/", (0, validation_service_1.validation)(auth_validation_1.signUpSc
     let data = await auth_service_1.default.login(req.body);
     (0, success_response_1.SuccessResponse)({ res, data });
 });
+// generate Access token from refresh token 
+router.get("/access-token", async (req, res, next) => {
+    let newToken = await auth_service_1.default.generateAccessToken(req.body);
+    (0, success_response_1.SuccessResponse)({ res, data: newToken });
+});
 exports.default = router;
 //# sourceMappingURL=auth.controller.js.map

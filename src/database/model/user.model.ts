@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { IUser } from "../../common/interface/user.interface";
+import { RoleEnums } from "../../common/enums/user.enums";
 const userSchema = new mongoose.Schema<IUser>({
     name: {
         type: String,
@@ -25,6 +26,11 @@ const userSchema = new mongoose.Schema<IUser>({
         type: String,
         required: true,
         unique: true
+    },
+    role: {
+        type: Number,
+        enum: RoleEnums,
+        default: RoleEnums.User
     }
 }, {
     timestamps: true
