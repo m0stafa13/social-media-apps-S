@@ -1,8 +1,9 @@
 import { env } from "../../config/config.service";
 import bcrypt from 'bcrypt';
 // generate password
-export const generateHash = async ({ planText, salt = env.saltRound }: { planText: string, salt: string }) => {
-    let hashedData = await bcrypt.hash(planText, salt)
+
+export const generateHash = async ({ planText, salt = env.saltRound }: { planText: string, salt?: string }) => {
+    let hashedData = await bcrypt.hash(planText, Number(salt))
     return hashedData
 }
 // compare and check password

@@ -34,3 +34,22 @@ export const loginSchema = {
         password: z.string().min(7).max(16)
     })
 }
+// sign up schema 
+export const signUpSchema = {
+    body: z.object({
+        name: z.string().min(3).max(20),
+        email: z.email(),
+        password: z.string().min(7).max(16),
+        age: z.number().min(12).max(80),
+        confirmPassword: z.string().min(7).max(16),
+        phone: z.string()
+    }).superRefine((data, ctx) => {
+        if (data.password != data.confirmPassword) {
+            ctx.addIssue({
+                code: "custom",
+                message: "confirm password is not match to password",
+                path: ["confirm password"]
+            })
+        }
+    })
+}

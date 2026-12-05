@@ -5,4 +5,14 @@ export declare const loginSchema: {
         password: z.ZodString;
     }, z.core.$strip>;
 };
+export declare const signUpSchema: {
+    body: z.ZodObject<{
+        name: z.ZodString;
+        email: z.ZodEmail;
+        password: z.ZodString;
+        age: z.ZodNumber;
+        confirmPassword: z.ZodString;
+        phone: z.ZodString;
+    }, z.core.$strip>;
+};
 //# sourceMappingURL=auth.validation.d.ts.map

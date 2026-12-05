@@ -8,7 +8,7 @@ const config_service_1 = require("../../config/config.service");
 const bcrypt_1 = __importDefault(require("bcrypt"));
 // generate password
 const generateHash = async ({ planText, salt = config_service_1.env.saltRound }) => {
-    let hashedData = await bcrypt_1.default.hash(planText, salt);
+    let hashedData = await bcrypt_1.default.hash(planText, Number(salt));
     return hashedData;
 };
 exports.generateHash = generateHash;

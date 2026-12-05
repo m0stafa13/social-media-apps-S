@@ -1,6 +1,6 @@
 export declare const generateHash: ({ planText, salt }: {
     planText: string;
-    salt: string;
+    salt?: string;
 }) => Promise<string>;
 export declare const compareHash: ({ planText, hashedText }: {
     planText: string;

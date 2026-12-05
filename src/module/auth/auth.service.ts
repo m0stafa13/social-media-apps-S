@@ -1,6 +1,8 @@
-import { BadRequestException, NotFoundException } from "../../common/Exception/error.exception"
+import { BadRequestException, ConflictException, NotFoundException } from "../../common/Exception/error.exception"
 import { IUser } from "../../common/interface/user.interface"
-import { compareHash } from "../../common/services/encreption.service"
+import { sendEmail } from "../../common/services/email.service"
+import { compareHash, generateHash } from "../../common/services/encreption.service"
+import { redisService } from "../../common/services/redis.service"
 import { userModel } from "../../database/model/user.model"
 import { DataBaseRepo } from "../../database/Repository/database.Repository"
 import { generateToken } from './../../common/services/token.service';
@@ -11,6 +13,7 @@ class AuthServices {
     constructor() {
         this.user = new DataBaseRepo<IUser>(userModel)
     }
+    //!login method 
     async login(body: IUser): Promise<{ message: string, accessToken: string, refreshToken: string }> {
         let { email, password } = body
         let existedUser = await this.user.findOne({ filter: { email } })
@@ -30,8 +33,29 @@ class AuthServices {
         let { accessToken, refreshToken } = generateToken(existedUser)
         return { accessToken, refreshToken, message: "User login successfully" }
     }
+    //!signup method
+    async signUp(body: IUser): Promise<any> {
+        let { email, password, confirmPassword, name, phone, age } = body
+        // check password is found or not
+        let checkExist = await this.user.findOne({ filter: { email } })
+        if (checkExist) {
+            throw new ConflictException("user already exists with this email")
+        }
+        // hashing password
+        let hashedPassword = await generateHash({ planText: password }) as string
+        if (!hashedPassword) {
+            throw new BadRequestException("Password something went wrong")
+        }
+        // adding user 
+        let addedUser = await this.user.create({ email, password: hashedPassword, age, name, phone })
+        // otp  
+        let otp = Math.round(Math.random() * 1000000)
+        redisService.set(`${addedUser._id}OTP`, String(otp), 120)
+        // send email with otp 
+        await sendEmail({ to: addedUser.email, subject: "sign up", html: `<h1>${otp}</h1>` })
+        return addedUser
+    }
 }
-
 // singleTone
 const authServices = new AuthServices()
 export default authServices

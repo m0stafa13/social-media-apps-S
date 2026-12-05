@@ -15,8 +15,8 @@ let userSignature = process.env.USER_SIGNATURE;
 let adminSignature = process.env.ADMIN_SIGNATURE;
 let adminRefreshSignature = process.env.ADMIN_REFRESH_SIGNATURE;
 let userRefreshSignature = process.env.USER_REFRESH_SIGNATURE;
-let mainEmail = process.env.EMAIL;
-let pass = process.env.PASSWORD;
+let mainEmail = process.env.APP_EMAIL;
+let pass = process.env.APP_PASSWORD;
 let redisUri = process.env.REDIS_URI;
 exports.env = {
     port,

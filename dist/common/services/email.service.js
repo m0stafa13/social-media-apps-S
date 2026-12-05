@@ -13,14 +13,21 @@ const transporter = nodemailer_1.default.createTransport({
         user: config_service_1.env.mainEmail
     }
 });
-const sendEmail = ({ to, subject, html }) => {
-    transporter.sendMail({
-        from: "media@gmail.com",
-        to,
-        subject,
-        html
-    });
-    console.log("email send successfully");
+const sendEmail = async ({ to, subject, html }) => {
+    try {
+        const info = await transporter.sendMail({
+            from: "Social Media",
+            to,
+            subject,
+            html
+        });
+        console.log("Email sent successfully:");
+        return true;
+    }
+    catch (error) {
+        console.error("Error sending email:", error);
+        return false;
+    }
 };
 exports.sendEmail = sendEmail;
 //Rev
