@@ -1,34 +1,35 @@
-import { Model } from "mongoose"
+import { BadRequestException, NotFoundException } from "../../common/Exception/error.exception"
 import { IUser } from "../../common/interface/user.interface"
+import { compareHash } from "../../common/services/encreption.service"
 import { userModel } from "../../database/model/user.model"
 import { DataBaseRepo } from "../../database/Repository/database.Repository"
-import { generateAccessTokenFromRefreshToken, generateToken } from "../../common/services/token.service"
-
-
+import { generateToken } from './../../common/services/token.service';
 
 class AuthServices {
-    private userRepo: DataBaseRepo<IUser>
+    // user vars is var contain all dbRepo method and will work with user model 
+    private user: DataBaseRepo<IUser>
     constructor() {
-        this.userRepo = new DataBaseRepo<IUser>(userModel)
+        this.user = new DataBaseRepo<IUser>(userModel)
     }
-    // login fun test
-    async login(body: IUser) {
-        await this.userRepo.create(body)
-        let token = generateToken(body)
-        return token
+    async login(body: IUser): Promise<{ message: string, accessToken: string, refreshToken: string }> {
+        let { email, password } = body
+        let existedUser = await this.user.findOne({ filter: { email } })
+        // log
+        console.log(existedUser, "from cheick user exist or not ");
+        // *if user is not found 
+        if (!existedUser) {
+            throw new NotFoundException("user not found")
+        }
+        //*checking password 
+        let result = compareHash({ planText: password, hashedText: existedUser.password })
+        console.log(result, "from result");
+        if (!result) {
+            throw new BadRequestException("password is not correct")
+        }
+        //*create tokens 
+        let { accessToken, refreshToken } = generateToken(existedUser)
+        return { accessToken, refreshToken, message: "User login successfully" }
     }
-
-
-    generateAccessToken(token: { refreshToken: string }) {
-        let { refreshToken } = token
-        let newAccessToken = generateAccessTokenFromRefreshToken(refreshToken)
-
-
-        return newAccessToken
-    }
-
-
-
 }
 
 // singleTone

@@ -1,10 +1,8 @@
 import z from "zod";
-export declare const signUpSchema: {
+export declare const loginSchema: {
     body: z.ZodObject<{
-        name: z.ZodString;
         email: z.ZodEmail;
         password: z.ZodString;
-        confirmPassword: z.ZodString;
     }, z.core.$strip>;
 };
 //# sourceMappingURL=auth.validation.d.ts.map

@@ -22,7 +22,7 @@ app.use(cors({
 app.use(express.json())
 // dataBase connection
 DataBaseConnection()
-redisService.connect()
+// redisService.connect()
 app.use("/auth", authRouter)
 
 app.get("/", (req: express.Request, res: express.Response) => {

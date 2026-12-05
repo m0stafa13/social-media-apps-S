@@ -1,15 +1,11 @@
 import { IUser } from "../../common/interface/user.interface";
 declare class AuthServices {
-    private userRepo;
+    private user;
     constructor();
     login(body: IUser): Promise<{
+        message: string;
         accessToken: string;
         refreshToken: string;
-    }>;
-    generateAccessToken(token: {
-        refreshToken: string;
-    }): Promise<{
-        newAccessToken: string;
     }>;
 }
 declare const authServices: AuthServices;
