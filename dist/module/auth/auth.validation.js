@@ -37,7 +37,7 @@ exports.loginSchema = {
         password: zod_1.default.string().min(7).max(16)
     })
 };
-// sign up schema 
+// *sign up schema 
 exports.signUpSchema = {
     body: zod_1.default.object({
         name: zod_1.default.string().min(3).max(20),
@@ -56,4 +56,5 @@ exports.signUpSchema = {
         }
     })
 };
+// *get user by id
 //# sourceMappingURL=auth.validation.js.map

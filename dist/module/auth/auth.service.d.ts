@@ -8,6 +8,7 @@ declare class AuthServices {
         refreshToken: string;
     }>;
     signUp(body: IUser): Promise<any>;
+    getUserById(id: string): Promise<any>;
 }
 declare const authServices: AuthServices;
 export default authServices;

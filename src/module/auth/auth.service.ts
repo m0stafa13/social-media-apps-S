@@ -17,15 +17,15 @@ class AuthServices {
     async login(body: IUser): Promise<{ message: string, accessToken: string, refreshToken: string }> {
         let { email, password } = body
         let existedUser = await this.user.findOne({ filter: { email } })
-        // log
-        console.log(existedUser, "from cheick user exist or not ");
         // *if user is not found 
         if (!existedUser) {
             throw new NotFoundException("user not found")
         }
+        if (!existedUser.isVerified) {
+            throw new BadRequestException("Account is not verified")
+        }
         //*checking password 
-        let result = compareHash({ planText: password, hashedText: existedUser.password })
-        console.log(result, "from result");
+        let result = await compareHash({ planText: password, hashedText: existedUser.password })
         if (!result) {
             throw new BadRequestException("password is not correct")
         }
@@ -36,17 +36,17 @@ class AuthServices {
     //!signup method
     async signUp(body: IUser): Promise<any> {
         let { email, password, confirmPassword, name, phone, age } = body
-        // check password is found or not
+        // *check password is found or not
         let checkExist = await this.user.findOne({ filter: { email } })
         if (checkExist) {
             throw new ConflictException("user already exists with this email")
         }
-        // hashing password
+        // *hashing password
         let hashedPassword = await generateHash({ planText: password }) as string
         if (!hashedPassword) {
             throw new BadRequestException("Password something went wrong")
         }
-        // adding user 
+        //* adding user 
         let addedUser = await this.user.create({ email, password: hashedPassword, age, name, phone })
         // otp  
         let otp = Math.round(Math.random() * 1000000)
@@ -54,6 +54,14 @@ class AuthServices {
         // send email with otp 
         await sendEmail({ to: addedUser.email, subject: "sign up", html: `<h1>${otp}</h1>` })
         return addedUser
+    }
+    //!get user by id
+    async getUserById(id: string): Promise<any> {
+        let user = await this.user.findById({ id })
+        if (!user) {
+            throw new NotFoundException("user not found")
+        }
+        return user
     }
 }
 // singleTone

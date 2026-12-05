@@ -4,6 +4,8 @@ import authServices from "./auth.service"
 import { SuccessResponse } from "../../common/Exception/success.response"
 import { validation } from "../../common/services/validation.service"
 import { loginSchema, signUpSchema } from "./auth.validation"
+import { auth } from './../../common/middleware/auth.middleware';
+import { IRequest } from "../../common/interface/request.interface"
 
 const router = Router()
 // *login api 
@@ -16,6 +18,12 @@ router.post("/signup", validation(signUpSchema), async (req: express.Request, re
     let data = await authServices.signUp(req.body)
     SuccessResponse({ res, status: 201, message: "Account crated successfully", data })
 })
+// * get user by id
+router.get("/get-user-by-id", auth, async (req: IRequest, res: express.Response): Promise<void> => {
+    let data = await authServices.getUserById(req.userId as string)
+    SuccessResponse({ res, message: "user found successfully", data })
+})
+
 
 export default router
 //login

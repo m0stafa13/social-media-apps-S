@@ -34,7 +34,7 @@ export const loginSchema = {
         password: z.string().min(7).max(16)
     })
 }
-// sign up schema 
+// *sign up schema 
 export const signUpSchema = {
     body: z.object({
         name: z.string().min(3).max(20),
@@ -53,3 +53,5 @@ export const signUpSchema = {
         }
     })
 }
+
+// *get user by id
