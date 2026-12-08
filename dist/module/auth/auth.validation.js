@@ -43,7 +43,7 @@ exports.signUpSchema = {
         name: zod_1.default.string().min(3).max(20),
         email: zod_1.default.email(),
         password: zod_1.default.string().min(7).max(16),
-        age: zod_1.default.number().min(12).max(80),
+        age: zod_1.default.coerce.number().min(12).max(80),
         confirmPassword: zod_1.default.string().min(7).max(16),
         phone: zod_1.default.string()
     }).superRefine((data, ctx) => {

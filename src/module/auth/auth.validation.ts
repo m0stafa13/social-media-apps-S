@@ -40,7 +40,7 @@ export const signUpSchema = {
         name: z.string().min(3).max(20),
         email: z.email(),
         password: z.string().min(7).max(16),
-        age: z.number().min(12).max(80),
+        age: z.coerce.number().min(12).max(80),
         confirmPassword: z.string().min(7).max(16),
         phone: z.string()
     }).superRefine((data, ctx) => {

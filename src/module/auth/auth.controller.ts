@@ -6,6 +6,7 @@ import { validation } from "../../common/services/validation.service"
 import { loginSchema, signUpSchema } from "./auth.validation"
 import { auth } from './../../common/middleware/auth.middleware';
 import { IRequest } from "../../common/interface/request.interface"
+import { upload } from "../../common/utils/multer"
 
 const router = Router()
 // *login api 
@@ -14,7 +15,9 @@ router.get("/login", validation(loginSchema), async (req: express.Request, res: 
     SuccessResponse({ res, data: { accessToken, refreshToken }, message })
 })
 // *signup 
-router.post("/signup", validation(signUpSchema), async (req: express.Request, res: express.Response): Promise<void> => {
+router.post("/signup", upload({ dist: "س" }).single("image"), validation(signUpSchema), async (req: express.Request, res: express.Response): Promise<void> => {
+    return console.log(req.file);
+
     let data = await authServices.signUp(req.body)
     SuccessResponse({ res, status: 201, message: "Account crated successfully", data })
 })

@@ -10,7 +10,7 @@ export declare const signUpSchema: {
         name: z.ZodString;
         email: z.ZodEmail;
         password: z.ZodString;
-        age: z.ZodNumber;
+        age: z.ZodCoercedNumber<unknown>;
         confirmPassword: z.ZodString;
         phone: z.ZodString;
     }, z.core.$strip>;
