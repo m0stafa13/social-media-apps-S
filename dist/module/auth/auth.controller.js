@@ -25,6 +25,11 @@ router.get("/get-user-by-id", auth_middleware_1.auth, async (req, res) => {
     let data = await auth_service_1.default.getUserById(req.userId);
     (0, success_response_1.SuccessResponse)({ res, message: "user found successfully", data });
 });
+//* verify account 
+router.get("/verify-account", async (req, res) => {
+    let data = await auth_service_1.default.verify(req.query);
+    (0, success_response_1.SuccessResponse)({ res, data });
+});
 exports.default = router;
 //login
 // signup

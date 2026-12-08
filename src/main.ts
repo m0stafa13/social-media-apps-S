@@ -13,7 +13,7 @@ const Limit = rateLimit({
     limit: 200, // number of req in this time
     message: "to many req"
 })
- 
+
 // cors to select the uri's to access you 
 // your front end ip address 
 app.use(cors({

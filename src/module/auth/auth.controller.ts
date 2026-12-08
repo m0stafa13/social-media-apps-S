@@ -23,7 +23,11 @@ router.get("/get-user-by-id", auth, async (req: IRequest, res: express.Response)
     let data = await authServices.getUserById(req.userId as string)
     SuccessResponse({ res, message: "user found successfully", data })
 })
-
+//* verify account 
+router.get("/verify-account", async (req: express.Request, res: express.Response) => {
+    let data = await authServices.verify(req.query)
+    SuccessResponse({ res, data })
+})
 
 export default router
 //login
