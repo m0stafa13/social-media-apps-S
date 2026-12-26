@@ -77,8 +77,7 @@ export class DataBaseRepo<Type> {
     }
     // findByIdAndUpdate
 
-    findByIdAndUpdate({ id, data, option = { new: true } }: { id: Types.ObjectId | string, data: UpdateQuery<Type>, option?: QueryOptions<Type> }) {
+    findByIdAndUpdate({ id, data, option = { returnDocument :"after"} }: { id: Types.ObjectId | string, data: UpdateQuery<Type>, option?: QueryOptions<Type> }) {
         return this.model.findByIdAndUpdate(id, data, option)
     }
-
 }

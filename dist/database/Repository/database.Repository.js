@@ -77,7 +77,7 @@ class DataBaseRepo {
         return this.model.findOneAndUpdate(filter, data, option);
     }
     // findByIdAndUpdate
-    findByIdAndUpdate({ id, data, option = { new: true } }) {
+    findByIdAndUpdate({ id, data, option = { returnDocument: "after" } }) {
         return this.model.findByIdAndUpdate(id, data, option);
     }
 }

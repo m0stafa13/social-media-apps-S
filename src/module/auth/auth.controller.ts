@@ -15,9 +15,7 @@ router.get("/login", validation(loginSchema), async (req: express.Request, res: 
     SuccessResponse({ res, data: { accessToken, refreshToken }, message })
 })
 // *signup 
-router.post("/signup", upload({ dist: "س" }).single("image"), validation(signUpSchema), async (req: express.Request, res: express.Response): Promise<void> => {
-    return console.log(req.file);
-
+router.post("/signup", upload({}).single("image"), validation(signUpSchema), async (req: express.Request, res: express.Response): Promise<void> => {
     let data = await authServices.signUp(req.body)
     SuccessResponse({ res, status: 201, message: "Account crated successfully", data })
 })
@@ -33,8 +31,3 @@ router.get("/verify-account", async (req: express.Request, res: express.Response
 })
 
 export default router
-//login
-// signup
-// getUserById
-// vACount
-// 

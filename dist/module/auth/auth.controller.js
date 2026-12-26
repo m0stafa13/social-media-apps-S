@@ -17,8 +17,7 @@ router.get("/login", (0, validation_service_1.validation)(auth_validation_1.logi
     (0, success_response_1.SuccessResponse)({ res, data: { accessToken, refreshToken }, message });
 });
 // *signup 
-router.post("/signup", (0, multer_1.upload)({ dist: "س" }).single("image"), (0, validation_service_1.validation)(auth_validation_1.signUpSchema), async (req, res) => {
-    return console.log(req.file);
+router.post("/signup", (0, multer_1.upload)({}).single("image"), (0, validation_service_1.validation)(auth_validation_1.signUpSchema), async (req, res) => {
     let data = await auth_service_1.default.signUp(req.body);
     (0, success_response_1.SuccessResponse)({ res, status: 201, message: "Account crated successfully", data });
 });
@@ -33,9 +32,4 @@ router.get("/verify-account", async (req, res) => {
     (0, success_response_1.SuccessResponse)({ res, data });
 });
 exports.default = router;
-//login
-// signup
-// getUserById
-// vACount
-// 
 //# sourceMappingURL=auth.controller.js.map

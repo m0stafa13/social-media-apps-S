@@ -11,6 +11,7 @@ const express_rate_limit_1 = require("express-rate-limit");
 const config_service_1 = require("./config/config.service");
 const connection_1 = require("./database/connection");
 const redis_service_1 = require("./common/services/redis.service");
+const socket_io_1 = require("socket.io");
 const app = (0, express_1.default)();
 // how many req in time 
 const Limit = (0, express_rate_limit_1.rateLimit)({
@@ -33,7 +34,26 @@ app.get("/", (req, res) => {
 });
 // global error 
 app.use(handlingError_1.globalHandlingError);
-app.listen(config_service_1.env.port, () => {
+const httpServer = app.listen(config_service_1.env.port, () => {
     console.log(`server is running on port ${config_service_1.env.port} `);
+});
+// create socket io server using http server
+const io = new socket_io_1.Server(httpServer, {
+    cors: {
+        origin: "*"
+    }
+});
+// connection word for backend server only 
+io.on("connection", (socket) => {
+    // socket.emit==> with only one tap that send listen
+    // io.emit ==> select all taps (connection with all pages on server)
+    //socket.broadcast.emit  > send to all taps without me 
+    console.log("socket server connected successfully");
+    io.emit("sayHi", "from backend");
+    socket.on("newProduct", (data) => {
+        console.log(data);
+        socket.emit("productAdded", "product added successfully");
+    });
+    socket.broadcast.emit("addNewProductAdmin", " admin add new product");
 });
 //# sourceMappingURL=main.js.map
